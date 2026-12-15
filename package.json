@@ -4,6 +4,6 @@
   "description": "Interactive showcase of plant-based and organic fertilizers sorted by weight, size, and price.",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node tools/dev-server.mjs"
   }
 }
