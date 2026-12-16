@@ -59,7 +59,7 @@ export function renderPackagingSvg(product) {
       <ellipse cx="70" cy="126" rx="38" ry="6" fill="rgba(23,42,31,0.10)"/>
       ${vessel}
       ${leafMotif(primary)}
-      <text x="70" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="${ink}">
+      <text x="70" y="68" text-anchor="middle" direction="ltr" font-family="Vazirmatn, Tahoma, sans-serif" font-size="10" font-weight="700" fill="${ink}">
         NPK ${label}
       </text>
     </svg>

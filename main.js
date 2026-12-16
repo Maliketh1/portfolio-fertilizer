@@ -8,15 +8,16 @@ import {
   formatWeight,
   getPricePerKg,
   getVolumeCm3,
-  sortProducts
+  sortProducts,
+  toPersianDigits
 } from './formatters.js';
 import { renderPackagingSvg } from './artwork.js';
 
 const KEY_LABELS = {
-  weight: 'Weight',
-  size: 'Size',
-  price: 'Price',
-  value: 'Value'
+  weight: 'وزن',
+  size: 'اندازه',
+  price: 'قیمت',
+  value: 'ارزش'
 };
 
 const DEFAULT_PRIORITY = [
@@ -130,12 +131,12 @@ function renderHeroStats(items) {
   if (items.length === 0) {
     els.heroStats.innerHTML = `
       <div class="stat-tile">
-        <span class="stat-tile-label">Matched Products</span>
-        <span class="stat-tile-value">0 items</span>
+        <span class="stat-tile-label">محصولات یافت‌شده</span>
+        <span class="stat-tile-value">۰ مورد</span>
       </div>
       <div class="stat-tile">
-        <span class="stat-tile-label">Tip</span>
-        <span class="stat-tile-value">Clear filters to browse all</span>
+        <span class="stat-tile-label">راهنما</span>
+        <span class="stat-tile-value">فیلترها را برای نمایش همه پاک کنید</span>
       </div>
     `;
     return;
@@ -154,20 +155,20 @@ function renderHeroStats(items) {
 
   els.heroStats.innerHTML = `
     <div class="stat-tile">
-      <span class="stat-tile-label">Showing Products</span>
-      <span class="stat-tile-value">${items.length} of ${PRODUCTS.length} formulas</span>
+      <span class="stat-tile-label">محصولات نمایش‌داده‌شده</span>
+      <span class="stat-tile-value">${toPersianDigits(items.length)} از ${toPersianDigits(PRODUCTS.length)} فرمول</span>
     </div>
     <div class="stat-tile">
-      <span class="stat-tile-label">Weight Range</span>
-      <span class="stat-tile-value">${minWeight} – ${maxWeight}</span>
+      <span class="stat-tile-label">بازه وزن</span>
+      <span class="stat-tile-value">${minWeight} تا ${maxWeight}</span>
     </div>
     <div class="stat-tile">
-      <span class="stat-tile-label">Size Range</span>
-      <span class="stat-tile-value">${formatVolume(minVolProduct, state.unitSystem)} – ${formatVolume(maxVolProduct, state.unitSystem)}</span>
+      <span class="stat-tile-label">بازه اندازه</span>
+      <span class="stat-tile-value">${formatVolume(minVolProduct, state.unitSystem)} تا ${formatVolume(maxVolProduct, state.unitSystem)}</span>
     </div>
     <div class="stat-tile">
-      <span class="stat-tile-label">Price Range</span>
-      <span class="stat-tile-value">${minPrice} – ${maxPrice}</span>
+      <span class="stat-tile-label">بازه قیمت</span>
+      <span class="stat-tile-value">${minPrice} تا ${maxPrice}</span>
     </div>
   `;
 }
@@ -190,14 +191,14 @@ function renderSortControls() {
       const arrow = criterion.dir === 'asc' ? '↑' : '↓';
       const promoteBtn =
         index > 0
-          ? `<button type="button" class="chip-btn" data-promote="${index}" title="Move higher in sort order">‹</button>`
+          ? `<button type="button" class="chip-btn" data-promote="${index}" title="افزایش اولویت در مرتب‌سازی">›</button>`
           : '';
       return `
-        ${index > 0 ? '<span class="chain-arrow" aria-hidden="true">→</span>' : ''}
+        ${index > 0 ? '<span class="chain-arrow" aria-hidden="true">←</span>' : ''}
         <span class="priority-chip ${index === 0 ? 'is-primary' : ''}">
           ${promoteBtn}
-          <span>${index + 1}. ${KEY_LABELS[criterion.key]}</span>
-          <button type="button" class="chip-btn" data-flip="${index}" title="Toggle ascending or descending">${arrow}</button>
+          <span>${toPersianDigits(index + 1)}. ${KEY_LABELS[criterion.key]}</span>
+          <button type="button" class="chip-btn" data-flip="${index}" title="تغییر جهت صعودی یا نزولی">${arrow}</button>
         </span>
       `;
     })
@@ -211,9 +212,9 @@ function renderGrid(items) {
   if (items.length === 0) {
     els.catalogContainer.innerHTML = `
       <div class="empty-state">
-        <h3>No fertilizers match those filters</h3>
-        <p>Try expanding your price range or clearing your search query.</p>
-        <button type="button" class="primary-btn" id="empty-reset-btn">Show All Products</button>
+        <h3>هیچ کودی با این فیلترها مطابقت ندارد</h3>
+        <p>سقف قیمت را افزایش دهید یا عبارت جستجو را پاک کنید.</p>
+        <button type="button" class="primary-btn" id="empty-reset-btn">نمایش همه محصولات</button>
       </div>
     `;
     return;
@@ -232,13 +233,13 @@ function renderGrid(items) {
       return `
         <article class="product-card" data-product-id="${escapeHtml(item.id)}">
           <div class="card-visual" style="background: ${item.palette.accent};">
-            <span class="rank-badge">#${idx + 1}</span>
+            <span class="rank-badge">رتبه ${toPersianDigits(idx + 1)}</span>
             <button
               type="button"
               class="compare-toggle ${isCompared ? 'is-selected' : ''}"
               data-compare-id="${escapeHtml(item.id)}"
             >
-              ${isCompared ? '✓ Comparing' : '+ Compare'}
+              ${isCompared ? '✓ در مقایسه' : '+ مقایسه'}
             </button>
             <div class="card-art">${renderPackagingSvg(item)}</div>
           </div>
@@ -247,7 +248,7 @@ function renderGrid(items) {
             <div class="badge-row">
               <span class="cat-badge cat-badge--${escapeHtml(item.category)}">${escapeHtml(item.categoryLabel)}</span>
               <span class="form-badge">${escapeHtml(item.formLabel)}</span>
-              <span class="npk-badge">NPK ${escapeHtml(npkText)}</span>
+              <span class="npk-badge ltr-inline">NPK ${escapeHtml(npkText)}</span>
             </div>
 
             <div>
@@ -259,17 +260,17 @@ function renderGrid(items) {
 
             <div class="metrics-grid">
               <div class="metric-cell ${primaryKey === 'weight' ? 'is-sorted' : ''}">
-                <span class="metric-label">Weight</span>
+                <span class="metric-label">وزن</span>
                 <span class="metric-value">${escapeHtml(weightText)}</span>
                 <span class="metric-sub">${escapeHtml(item.releaseSpeed)}</span>
               </div>
               <div class="metric-cell ${primaryKey === 'size' ? 'is-sorted' : ''}">
-                <span class="metric-label">Size</span>
+                <span class="metric-label">اندازه</span>
                 <span class="metric-value">${escapeHtml(volumeText)}</span>
                 <span class="metric-sub">${escapeHtml(dimsText)}</span>
               </div>
               <div class="metric-cell ${primaryKey === 'price' || primaryKey === 'value' ? 'is-sorted' : ''}">
-                <span class="metric-label">Price</span>
+                <span class="metric-label">قیمت</span>
                 <span class="metric-value">${escapeHtml(priceText)}</span>
                 <span class="metric-sub">${escapeHtml(valueText)}</span>
               </div>
@@ -280,9 +281,9 @@ function renderGrid(items) {
             </div>
 
             <div class="card-footer">
-              <span class="value-note">${escapeHtml(item.sizeTier)} Pack</span>
+              <span class="value-note">بسته ${escapeHtml(item.sizeTier)}</span>
               <button type="button" class="primary-btn" data-detail-id="${escapeHtml(item.id)}">
-                Inspect Details
+                مشاهده جزئیات
               </button>
             </div>
           </div>
@@ -297,9 +298,9 @@ function renderTable(items) {
   if (items.length === 0) {
     els.catalogContainer.innerHTML = `
       <div class="empty-state">
-        <h3>No fertilizers match those filters</h3>
-        <p>Try expanding your price range or clearing your search query.</p>
-        <button type="button" class="primary-btn" id="empty-reset-btn">Show All Products</button>
+        <h3>هیچ کودی با این فیلترها مطابقت ندارد</h3>
+        <p>سقف قیمت را افزایش دهید یا عبارت جستجو را پاک کنید.</p>
+        <button type="button" class="primary-btn" id="empty-reset-btn">نمایش همه محصولات</button>
       </div>
     `;
     return;
@@ -316,15 +317,15 @@ function renderTable(items) {
     <table class="catalog-table">
       <thead>
         <tr>
-          <th>#</th>
-          <th>Product</th>
-          <th>Type &amp; Form</th>
+          <th>رتبه</th>
+          <th>محصول</th>
+          <th>نوع و شکل</th>
           <th>NPK</th>
-          <th>${headerSort('weight', 'Weight')}</th>
-          <th>${headerSort('size', 'Size')}</th>
-          <th>${headerSort('price', 'Price')}</th>
-          <th>${headerSort('value', 'Rate')}</th>
-          <th>Actions</th>
+          <th>${headerSort('weight', 'وزن')}</th>
+          <th>${headerSort('size', 'اندازه')}</th>
+          <th>${headerSort('price', 'قیمت')}</th>
+          <th>${headerSort('value', 'نرخ ارزش')}</th>
+          <th>اقدامات</th>
         </tr>
       </thead>
       <tbody>
@@ -333,7 +334,7 @@ function renderTable(items) {
             const isCompared = state.compareIds.includes(item.id);
             return `
               <tr>
-                <td><strong>#${idx + 1}</strong></td>
+                <td><strong>${toPersianDigits(idx + 1)}</strong></td>
                 <td>
                   <div class="table-product-cell">
                     <span class="table-product-name">${escapeHtml(item.name)}</span>
@@ -341,7 +342,7 @@ function renderTable(items) {
                   </div>
                 </td>
                 <td>${escapeHtml(item.categoryLabel)}<br /><span class="table-product-sub">${escapeHtml(item.formLabel)}</span></td>
-                <td><strong>${item.npk.n}-${item.npk.p}-${item.npk.k}</strong></td>
+                <td><strong class="ltr-inline">${item.npk.n}-${item.npk.p}-${item.npk.k}</strong></td>
                 <td><strong>${escapeHtml(formatWeight(item.weightGrams, state.unitSystem))}</strong></td>
                 <td>
                   <strong>${escapeHtml(formatVolume(item, state.unitSystem))}</strong><br />
@@ -351,9 +352,9 @@ function renderTable(items) {
                 <td>${escapeHtml(formatValueRate(item, state.unitSystem))}</td>
                 <td>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" class="ghost-btn" data-detail-id="${escapeHtml(item.id)}">Details</button>
+                    <button type="button" class="ghost-btn" data-detail-id="${escapeHtml(item.id)}">جزئیات</button>
                     <button type="button" class="ghost-btn" data-compare-id="${escapeHtml(item.id)}">
-                      ${isCompared ? '✓ Added' : '+ Compare'}
+                      ${isCompared ? '✓ افزوده شد' : '+ مقایسه'}
                     </button>
                   </div>
                 </td>
@@ -377,11 +378,11 @@ function renderCompareBar() {
   }
 
   els.compareBar.classList.remove('is-hidden');
-  els.compareCount.textContent = `${selected.length} of 3 selected for comparison`;
+  els.compareCount.textContent = `${toPersianDigits(selected.length)} از ۳ محصول برای مقایسه انتخاب شده`;
   els.compareNames.textContent = selected.map((p) => p.name).join(' • ');
   els.openCompareModal.disabled = selected.length < 2;
   els.openCompareModal.textContent =
-    selected.length < 2 ? 'Select at least 2 products' : 'Compare Side-by-Side';
+    selected.length < 2 ? 'حداقل ۲ محصول انتخاب کنید' : 'مقایسه کنار هم';
 }
 
 function openProductModal(productId) {
@@ -394,7 +395,7 @@ function openProductModal(productId) {
       <div class="detail-art-box" style="background:${product.palette.accent};">
         ${renderPackagingSvg(product)}
         <span class="cat-badge cat-badge--${escapeHtml(product.category)}">${escapeHtml(product.categoryLabel)}</span>
-        <span class="form-badge">${product.veganCertified ? 'Vegan Friendly' : 'Includes Organic/Mineral Inputs'}</span>
+        <span class="form-badge">${product.veganCertified ? 'مناسب گیاه‌خواری (وگان)' : 'شامل ترکیبات ارگانیک/معدنی'}</span>
       </div>
 
       <div>
@@ -404,37 +405,37 @@ function openProductModal(productId) {
 
         <div class="metrics-grid">
           <div class="metric-cell">
-            <span class="metric-label">Weight</span>
+            <span class="metric-label">وزن</span>
             <span class="metric-value">${escapeHtml(formatWeight(product.weightGrams, state.unitSystem))}</span>
             <span class="metric-sub">${escapeHtml(product.releaseSpeed)}</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-label">Package Size</span>
+            <span class="metric-label">اندازه بسته‌بندی</span>
             <span class="metric-value">${escapeHtml(formatVolume(product, state.unitSystem))}</span>
             <span class="metric-sub">${escapeHtml(formatDimensions(product.dimensionsCm, state.unitSystem))}</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-label">Price</span>
+            <span class="metric-label">قیمت</span>
             <span class="metric-value">${escapeHtml(formatPrice(product.priceUsd))}</span>
             <span class="metric-sub">${escapeHtml(formatValueRate(product, state.unitSystem))}</span>
           </div>
         </div>
 
-        <h3 class="detail-section-title">Key Ingredients</h3>
+        <h3 class="detail-section-title">ترکیبات کلیدی</h3>
         <ul class="detail-list">
           ${product.ingredients.map((ing) => `<li>${escapeHtml(ing)}</li>`).join('')}
         </ul>
 
-        <h3 class="detail-section-title">Best For</h3>
+        <h3 class="detail-section-title">مناسب برای</h3>
         <div class="plant-tags" style="margin-bottom:10px;">
           ${product.bestFor.map((plant) => `<span class="plant-tag">${escapeHtml(plant)}</span>`).join('')}
         </div>
 
-        <h3 class="detail-section-title">Application Rate</h3>
+        <h3 class="detail-section-title">نحوه و میزان مصرف</h3>
         <p style="margin:0 0 16px; font-size:0.9rem; color:var(--ink-body);">${escapeHtml(product.applicationRate)}</p>
 
         <button type="button" class="primary-btn" data-compare-id="${escapeHtml(product.id)}">
-          ${isCompared ? 'Remove from Comparison' : 'Add to Comparison'}
+          ${isCompared ? 'حذف از مقایسه' : 'افزودن به مقایسه'}
         </button>
       </div>
     </div>
@@ -454,75 +455,75 @@ function openCompareModal() {
   const minRate = Math.min(...selected.map((p) => getPricePerKg(p)));
 
   els.modalBody.innerHTML = `
-    <h2 id="modal-title" style="margin:0 0 6px; font-family: var(--font-serif);">Side-by-Side Fertilizer Comparison</h2>
+    <h2 id="modal-title" data-compare-modal="true" style="margin:0 0 6px; font-family: var(--font-serif);">مقایسه کنار هم کودها</h2>
     <p style="margin:0 0 12px; color:var(--ink-muted); font-size:0.9rem;">
-      Comparing weight, package size, price, and cost efficiency across your selected formulas.
+      مقایسه وزن، اندازه بسته‌بندی، قیمت و به‌صرفه بودن اقتصادی فرمول‌های انتخاب‌شده.
     </p>
     <div style="overflow-x:auto;">
       <table class="compare-table">
         <thead>
           <tr>
-            <th>Metric</th>
+            <th>شاخص</th>
             ${selected.map((p) => `<th>${escapeHtml(p.name)}</th>`).join('')}
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th>Category</th>
+            <th>دسته‌بندی</th>
             ${selected.map((p) => `<td>${escapeHtml(p.categoryLabel)} (${escapeHtml(p.formLabel)})</td>`).join('')}
           </tr>
           <tr>
-            <th>NPK Ratio</th>
-            ${selected.map((p) => `<td><strong>${p.npk.n}-${p.npk.p}-${p.npk.k}</strong></td>`).join('')}
+            <th>نسبت NPK</th>
+            ${selected.map((p) => `<td><strong class="ltr-inline">${p.npk.n}-${p.npk.p}-${p.npk.k}</strong></td>`).join('')}
           </tr>
           <tr>
-            <th>Weight</th>
+            <th>وزن</th>
             ${selected
               .map(
                 (p) => `<td>
                   <strong>${escapeHtml(formatWeight(p.weightGrams, state.unitSystem))}</strong>
-                  ${p.weightGrams === minWeight ? '<span class="winner-pill">Lightest</span>' : ''}
+                  ${p.weightGrams === minWeight ? '<span class="winner-pill">سبک‌ترین</span>' : ''}
                 </td>`
               )
               .join('')}
           </tr>
           <tr>
-            <th>Package Size</th>
+            <th>اندازه بسته‌بندی</th>
             ${selected
               .map(
                 (p) => `<td>
                   <strong>${escapeHtml(formatVolume(p, state.unitSystem))}</strong>
                   <div class="table-product-sub">${escapeHtml(formatDimensions(p.dimensionsCm, state.unitSystem))}</div>
-                  ${getVolumeCm3(p) === minVolume ? '<span class="winner-pill">Smallest</span>' : ''}
+                  ${getVolumeCm3(p) === minVolume ? '<span class="winner-pill">کوچک‌ترین</span>' : ''}
                 </td>`
               )
               .join('')}
           </tr>
           <tr>
-            <th>Price</th>
+            <th>قیمت</th>
             ${selected
               .map(
                 (p) => `<td>
                   <strong>${escapeHtml(formatPrice(p.priceUsd))}</strong>
-                  ${p.priceUsd === minPrice ? '<span class="winner-pill">Lowest Price</span>' : ''}
+                  ${p.priceUsd === minPrice ? '<span class="winner-pill">ارزان‌ترین</span>' : ''}
                 </td>`
               )
               .join('')}
           </tr>
           <tr>
-            <th>Cost Efficiency</th>
+            <th>به‌صرفه بودن</th>
             ${selected
               .map(
                 (p) => `<td>
                   <strong>${escapeHtml(formatValueRate(p, state.unitSystem))}</strong>
-                  ${Math.abs(getPricePerKg(p) - minRate) < 1e-6 ? '<span class="winner-pill">Best Value</span>' : ''}
+                  ${Math.abs(getPricePerKg(p) - minRate) < 1e-6 ? '<span class="winner-pill">بهترین ارزش</span>' : ''}
                 </td>`
               )
               .join('')}
           </tr>
           <tr>
-            <th>Best For</th>
-            ${selected.map((p) => `<td>${escapeHtml(p.bestFor.join(', '))}</td>`).join('')}
+            <th>مناسب برای</th>
+            ${selected.map((p) => `<td>${escapeHtml(p.bestFor.join('، '))}</td>`).join('')}
           </tr>
         </tbody>
       </table>
@@ -548,7 +549,7 @@ function toggleCompare(productId) {
   render();
   if (!els.modalBackdrop.classList.contains('is-hidden')) {
     const titleEl = document.getElementById('modal-title');
-    if (titleEl && titleEl.textContent.includes('Side-by-Side')) {
+    if (titleEl && titleEl.dataset.compareModal === 'true') {
       openCompareModal();
     } else {
       openProductModal(productId);
@@ -579,12 +580,12 @@ function render() {
   renderSortControls();
 
   const sortSummary = state.priorityChain
-    .map((c) => `${KEY_LABELS[c.key]} (${c.dir === 'asc' ? 'low → high' : 'high → low'})`)
-    .join(' then ');
+    .map((c) => `${KEY_LABELS[c.key]} (${c.dir === 'asc' ? 'کم به زیاد' : 'زیاد به کم'})`)
+    .join(' ← ');
 
   els.resultsMeta.innerHTML = `
-    <span>Showing <strong>${items.length}</strong> ${items.length === 1 ? 'product' : 'products'}</span>
-    <span>Sorted by: <strong>${escapeHtml(sortSummary)}</strong></span>
+    <span>نمایش <strong>${toPersianDigits(items.length)}</strong> محصول</span>
+    <span>مرتب‌شده بر اساس: <strong>${escapeHtml(sortSummary)}</strong></span>
   `;
 
   if (state.viewMode === 'table') {

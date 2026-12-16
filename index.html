@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verdant Soil — Plant-Based &amp; Organic Fertilizers</title>
+    <title>خاک سبز — راهنمای کودهای گیاهی و ارگانیک</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -23,36 +29,36 @@
             </svg>
           </div>
           <div>
-            <span class="brand-eyebrow">Botanical Soil Apothecary</span>
-            <h1 class="brand-title">Verdant Soil Fertilizer Guide</h1>
+            <span class="brand-eyebrow">داروخانه گیاه‌شناسی خاک</span>
+            <h1 class="brand-title">راهنمای کودهای گیاهی خاک سبز</h1>
           </div>
         </div>
 
         <div class="header-actions">
-          <div class="segmented" role="group" aria-label="Measurement units">
-            <button type="button" class="seg-btn is-active" data-unit="metric">Metric (kg / cm)</button>
-            <button type="button" class="seg-btn" data-unit="imperial">Imperial (lb / in)</button>
+          <div class="segmented" role="group" aria-label="واحدهای اندازه‌گیری">
+            <button type="button" class="seg-btn is-active" data-unit="metric">متریک (کیلوگرم / سانتی‌متر)</button>
+            <button type="button" class="seg-btn" data-unit="imperial">امپریال (پوند / اینچ)</button>
           </div>
-          <div class="segmented" role="group" aria-label="Layout view">
-            <button type="button" class="seg-btn is-active" data-view="grid">Cards</button>
-            <button type="button" class="seg-btn" data-view="table">Table</button>
+          <div class="segmented" role="group" aria-label="نحوه نمایش">
+            <button type="button" class="seg-btn is-active" data-view="grid">کارت‌ها</button>
+            <button type="button" class="seg-btn" data-view="table">جدول</button>
           </div>
         </div>
       </header>
 
       <section class="hero-banner">
         <div class="hero-copy">
-          <p class="hero-kicker">Plant-Based &amp; Living-Soil Nutrition</p>
-          <h2>Explore fertilizers compared by weight, package size, and price.</h2>
+          <p class="hero-kicker">تغذیه گیاه‌محور و خاک زنده</p>
+          <h2>کودهای گیاهی و ارگانیک را بر اساس وزن، اندازه بسته‌بندی و قیمت مقایسه کنید.</h2>
           <p class="hero-desc">
-            From concentrated indoor kelp tonics to bulk composted garden sacks, sort and compare our botanical
-            fertilizer lineup by single metric or a custom multi-key priority chain.
+            از قطره‌های تغذیه گیاهان آپارتمانی تا کیسه‌های کمپوست باغچه‌ای، محصولات ما را به‌صورت تکی یا با زنجیره
+            اولویت‌بندی چندگانه مرتب و بررسی کنید.
           </p>
         </div>
         <div class="hero-stats" id="hero-stats" aria-live="polite"></div>
       </section>
 
-      <section class="controls-panel" aria-label="Sorting and filtering controls">
+      <section class="controls-panel" aria-label="ابزارهای فیلتر و مرتب‌سازی">
         <div class="controls-row controls-row--filters">
           <div class="search-box">
             <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -62,61 +68,61 @@
             <input
               id="search-input"
               type="search"
-              placeholder="Search by product, plant, or ingredient (e.g. kelp, tomato, alfalfa)..."
+              placeholder="جستجو بر اساس نام محصول، گیاه یا ترکیبات (مثلاً جلبک، گوجه‌فرنگی، یونجه)..."
               autocomplete="off"
             />
           </div>
 
-          <div class="filter-pills" id="category-filters" role="group" aria-label="Fertilizer category">
-            <button type="button" class="pill is-active" data-category="all">All Products</button>
-            <button type="button" class="pill" data-category="plant-based">100% Plant-Based</button>
-            <button type="button" class="pill" data-category="organic-blend">Organic Blend</button>
-            <button type="button" class="pill" data-category="mineral-organic">Mineral-Organic</button>
+          <div class="filter-pills" id="category-filters" role="group" aria-label="دسته‌بندی کود">
+            <button type="button" class="pill is-active" data-category="all">همه محصولات</button>
+            <button type="button" class="pill" data-category="plant-based">۱۰۰٪ گیاهی</button>
+            <button type="button" class="pill" data-category="organic-blend">ترکیب ارگانیک</button>
+            <button type="button" class="pill" data-category="mineral-organic">معدنی-ارگانیک</button>
           </div>
 
           <div class="select-group">
-            <label for="form-filter">Form</label>
+            <label for="form-filter">شکل</label>
             <select id="form-filter">
-              <option value="all">All Forms</option>
-              <option value="liquid">Liquid</option>
-              <option value="granules">Granules</option>
-              <option value="powder">Powder / Meal</option>
-              <option value="pellets">Pellets</option>
+              <option value="all">همه اشکال</option>
+              <option value="liquid">مایع</option>
+              <option value="granules">گرانول</option>
+              <option value="powder">پودر / کنجاله</option>
+              <option value="pellets">پلت</option>
             </select>
           </div>
 
           <div class="select-group">
-            <label for="price-cap">Max Price</label>
+            <label for="price-cap">سقف قیمت</label>
             <select id="price-cap">
-              <option value="all">Any Price</option>
-              <option value="20">Up to $20</option>
-              <option value="25">Up to $25</option>
-              <option value="35">Up to $35</option>
+              <option value="all">همه قیمت‌ها</option>
+              <option value="20">تا ۲۰ دلار</option>
+              <option value="25">تا ۲۵ دلار</option>
+              <option value="35">تا ۳۵ دلار</option>
             </select>
           </div>
         </div>
 
         <div class="controls-row controls-row--sort">
           <div class="sort-quick">
-            <span class="sort-label">Primary Sort:</span>
+            <span class="sort-label">مرتب‌سازی اصلی:</span>
             <button type="button" class="sort-btn is-active" data-sort-key="weight">
-              Weight <span class="sort-dir" aria-hidden="true">↑</span>
+              وزن <span class="sort-dir" aria-hidden="true">↑</span>
             </button>
             <button type="button" class="sort-btn" data-sort-key="size">
-              Size <span class="sort-dir" aria-hidden="true">↑</span>
+              اندازه <span class="sort-dir" aria-hidden="true">↑</span>
             </button>
             <button type="button" class="sort-btn" data-sort-key="price">
-              Price <span class="sort-dir" aria-hidden="true">↑</span>
+              قیمت <span class="sort-dir" aria-hidden="true">↑</span>
             </button>
             <button type="button" class="sort-btn" data-sort-key="value">
-              Value ($/kg) <span class="sort-dir" aria-hidden="true">↑</span>
+              ارزش (هر کیلوگرم) <span class="sort-dir" aria-hidden="true">↑</span>
             </button>
           </div>
 
           <div class="priority-chain-wrap">
-            <span class="sort-label">Tie-Break Order:</span>
-            <div id="priority-chain" class="priority-chain" aria-label="Multi-key sort priority"></div>
-            <button type="button" id="reset-controls" class="ghost-btn">Reset</button>
+            <span class="sort-label">ترتیب اولویت:</span>
+            <div id="priority-chain" class="priority-chain" aria-label="اولویت مرتب‌سازی چندگانه"></div>
+            <button type="button" id="reset-controls" class="ghost-btn">بازنشانی</button>
           </div>
         </div>
       </section>
@@ -130,19 +136,19 @@
     <aside id="compare-bar" class="compare-bar is-hidden" aria-live="polite">
       <div class="compare-bar-inner">
         <div class="compare-bar-info">
-          <strong id="compare-count">0 selected</strong>
+          <strong id="compare-count">۰ محصول انتخاب شده</strong>
           <span id="compare-names" class="compare-names"></span>
         </div>
         <div class="compare-bar-actions">
-          <button type="button" id="open-compare-modal" class="primary-btn">Compare Side-by-Side</button>
-          <button type="button" id="clear-compare" class="ghost-btn">Clear</button>
+          <button type="button" id="open-compare-modal" class="primary-btn">مقایسه کنار هم</button>
+          <button type="button" id="clear-compare" class="ghost-btn">پاک کردن</button>
         </div>
       </div>
     </aside>
 
     <div id="modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-card">
-        <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">×</button>
+        <button type="button" id="modal-close" class="modal-close" aria-label="بستن پنجره">×</button>
         <div id="modal-body"></div>
       </div>
     </div>

@@ -16,8 +16,8 @@
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Vazirmatn', Tahoma, serif;
 }
 
 *,
@@ -28,10 +28,10 @@
 
 body {
   margin: 0;
-  background: radial-gradient(circle at top right, #ebe5d5 0%, var(--bg-page) 48%);
+  background: radial-gradient(circle at top left, #ebe5d5 0%, var(--bg-page) 48%);
   color: var(--ink-strong);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -40,6 +40,12 @@ input,
 select {
   font: inherit;
   color: inherit;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
 .page-shell {
@@ -72,18 +78,16 @@ select {
 
 .brand-eyebrow {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-sage);
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: var(--ink-strong);
 }
 
@@ -134,24 +138,22 @@ select {
 
 .hero-kicker {
   margin: 0 0 8px;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: #a9dfc0;
 }
 
 .hero-copy h2 {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
-  line-height: 1.22;
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  line-height: 1.35;
 }
 
 .hero-desc {
   margin: 0;
   color: #d7e5db;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   max-width: 60ch;
 }
 
@@ -171,16 +173,14 @@ select {
 
 .stat-tile-label {
   display: block;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
   color: #b7d7c2;
 }
 
 .stat-tile-value {
   display: block;
   margin-top: 3px;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: #ffffff;
 }
@@ -219,7 +219,7 @@ select {
 
 .search-icon {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: 50%;
   transform: translateY(-50%);
   width: 17px;
@@ -230,7 +230,7 @@ select {
 
 .search-box input {
   width: 100%;
-  padding: 9px 12px 9px 36px;
+  padding: 9px 36px 9px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: #fcfbf7;
@@ -303,8 +303,6 @@ select {
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .sort-btn {
@@ -345,12 +343,12 @@ select {
 .priority-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 0.79rem;
+  padding: 4px 10px;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
@@ -362,14 +360,14 @@ select {
 
 .chip-btn {
   border: none;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.78);
   border-radius: 999px;
   width: 20px;
   height: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
   padding: 0;
@@ -381,7 +379,7 @@ select {
 
 .chain-arrow {
   color: var(--ink-muted);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 
 .ghost-btn {
@@ -463,12 +461,12 @@ select {
 .rank-badge {
   position: absolute;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border-soft);
   border-radius: 999px;
   padding: 3px 9px;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--ink-strong);
 }
@@ -476,7 +474,7 @@ select {
 .compare-toggle {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -484,7 +482,7 @@ select {
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 4px 10px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -516,7 +514,7 @@ select {
 }
 
 .cat-badge {
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
@@ -535,7 +533,7 @@ select {
 }
 
 .form-badge {
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
@@ -544,7 +542,7 @@ select {
 }
 
 .npk-badge {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 3px 8px;
@@ -557,8 +555,9 @@ select {
 .card-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.12rem;
-  line-height: 1.25;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .card-subtitle {
@@ -596,21 +595,19 @@ select {
 }
 
 .metric-label {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--ink-muted);
 }
 
 .metric-value {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink-strong);
 }
 
 .metric-sub {
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   color: var(--ink-muted);
 }
 
@@ -621,7 +618,7 @@ select {
 }
 
 .plant-tag {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   padding: 3px 8px;
   background: var(--bg-subtle);
   border-radius: 6px;
@@ -638,7 +635,7 @@ select {
 }
 
 .value-note {
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -663,15 +660,13 @@ select {
 .catalog-table td {
   padding: 13px 14px;
   border-bottom: 1px solid var(--border-soft);
-  text-align: left;
+  text-align: start;
   vertical-align: middle;
 }
 
 .catalog-table th {
   background: #faf8f3;
-  font-size: 0.77rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -680,8 +675,6 @@ select {
   background: transparent;
   padding: 0;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -825,7 +818,7 @@ select {
 .modal-close {
   position: absolute;
   top: 14px;
-  right: 16px;
+  inset-inline-end: 16px;
   width: 34px;
   height: 34px;
   border-radius: 999px;
@@ -860,15 +853,14 @@ select {
 
 .detail-section-title {
   margin: 16px 0 6px;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--ink-muted);
 }
 
 .detail-list {
   margin: 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--ink-body);
   font-size: 0.9rem;
 }
@@ -884,24 +876,23 @@ select {
 .compare-table td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border-soft);
-  text-align: left;
+  text-align: start;
 }
 
 .compare-table th {
   color: var(--ink-muted);
-  font-size: 0.78rem;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   width: 150px;
 }
 
 .winner-pill {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 1px 7px;
   border-radius: 999px;
   background: var(--bg-highlight);
   color: var(--accent-forest);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 

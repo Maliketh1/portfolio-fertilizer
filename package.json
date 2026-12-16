@@ -1,0 +1,9 @@
+{
+  "name": "plant-fertilizer-showcase",
+  "version": "1.0.0",
+  "description": "Interactive showcase of plant-based and organic fertilizers sorted by weight, size, and price.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/dev-server.mjs"
+  }
+}

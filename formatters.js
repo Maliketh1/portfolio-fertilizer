@@ -1,3 +1,19 @@
+const faDigits = new Intl.NumberFormat('fa-IR', { useGrouping: false });
+const faNumber = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 });
+
+export function toPersianDigits(value) {
+  return String(value).replace(/\d/g, (d) => faDigits.format(Number(d)));
+}
+
+export function formatFaNumber(value, fractionDigits) {
+  if (typeof fractionDigits === 'number') {
+    const fixed = Number(value).toFixed(fractionDigits);
+    const cleaned = fixed.replace(/\.0+$/, '').replace(/(\.\d*?[1-9])0+$/, '$1');
+    return toPersianDigits(cleaned.replace('.', '٫'));
+  }
+  return faNumber.format(value);
+}
+
 export function getVolumeCm3(product) {
   const { w, d, h } = product.dimensionsCm;
   return w * d * h;
@@ -15,25 +31,25 @@ export function formatWeight(grams, unitSystem = 'metric') {
   if (unitSystem === 'imperial') {
     const oz = grams / 28.3495;
     if (oz < 16) {
-      return `${oz.toFixed(1)} oz`;
+      return `${formatFaNumber(oz, 1)} اونس`;
     }
     const lb = grams / 453.592;
-    return `${lb.toFixed(2)} lb`;
+    return `${formatFaNumber(lb, 2)} پوند`;
   }
   if (grams < 1000) {
-    return `${grams} g`;
+    return `${formatFaNumber(grams, 0)} گرم`;
   }
   const kg = grams / 1000;
-  return `${Number.isInteger(kg) ? kg.toFixed(1) : kg.toFixed(2)} kg`;
+  return `${formatFaNumber(kg, Number.isInteger(kg) ? 0 : 2)} کیلوگرم`;
 }
 
 export function formatDimensions(dimensionsCm, unitSystem = 'metric') {
   const { w, d, h } = dimensionsCm;
   if (unitSystem === 'imperial') {
-    const toIn = (cm) => (cm / 2.54).toFixed(1);
-    return `${toIn(w)}×${toIn(d)}×${toIn(h)} in`;
+    const toIn = (cm) => formatFaNumber(cm / 2.54, 1);
+    return `${toIn(w)}×${toIn(d)}×${toIn(h)} اینچ`;
   }
-  return `${w}×${d}×${h} cm`;
+  return `${formatFaNumber(w, 1)}×${formatFaNumber(d, 1)}×${formatFaNumber(h, 1)} سانتی‌متر`;
 }
 
 export function formatVolume(product, unitSystem = 'metric') {
@@ -41,25 +57,25 @@ export function formatVolume(product, unitSystem = 'metric') {
   if (unitSystem === 'imperial') {
     if (liters < 1) {
       const flOz = liters * 33.814;
-      return `${flOz.toFixed(1)} fl oz`;
+      return `${formatFaNumber(flOz, 1)} اونس مایع`;
     }
     const gal = liters * 0.264172;
-    return `${gal.toFixed(2)} gal`;
+    return `${formatFaNumber(gal, 2)} گالن`;
   }
-  return `${liters.toFixed(2)} L`;
+  return `${formatFaNumber(liters, 2)} لیتر`;
 }
 
 export function formatPrice(priceUsd) {
-  return `$${priceUsd.toFixed(2)}`;
+  return `${formatFaNumber(priceUsd, 2)} دلار`;
 }
 
 export function formatValueRate(product, unitSystem = 'metric') {
   const perKg = getPricePerKg(product);
   if (unitSystem === 'imperial') {
     const perLb = perKg / 2.20462;
-    return `$${perLb.toFixed(2)} / lb`;
+    return `${formatFaNumber(perLb, 2)} دلار / پوند`;
   }
-  return `$${perKg.toFixed(2)} / kg`;
+  return `${formatFaNumber(perKg, 2)} دلار / کیلوگرم`;
 }
 
 export function getMetricValue(product, key) {
@@ -85,7 +101,7 @@ export function sortProducts(products, priorityChain) {
         return criterion.dir === 'asc' ? diff : -diff;
       }
     }
-    return a.name.localeCompare(b.name);
+    return a.name.localeCompare(b.name, 'fa');
   });
 }
 
