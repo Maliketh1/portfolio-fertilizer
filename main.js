@@ -205,6 +205,17 @@ function renderSortControls() {
     .join('');
 }
 
+function renderVisualNpk(product) {
+  const rawNpk = `${product.npk.n}-${product.npk.p}-${product.npk.k}`;
+  return `
+    <div class="visual-npk" aria-label="نسبت NPK ${escapeHtml(rawNpk)}">
+      <span class="visual-npk-label ltr-inline">NPK</span>
+      <strong class="visual-npk-value ltr-inline">${escapeHtml(rawNpk)}</strong>
+      <span class="visual-npk-parts">نیتروژن · فسفر · پتاسیم</span>
+    </div>
+  `;
+}
+
 function renderGrid(items) {
   els.catalogContainer.className = 'catalog-grid';
   const primaryKey = state.priorityChain[0]?.key;
@@ -228,7 +239,6 @@ function renderGrid(items) {
       const dimsText = formatDimensions(item.dimensionsCm, state.unitSystem);
       const priceText = formatPrice(item.priceUsd);
       const valueText = formatValueRate(item, state.unitSystem);
-      const npkText = `${item.npk.n}-${item.npk.p}-${item.npk.k}`;
 
       return `
         <article class="product-card" data-product-id="${escapeHtml(item.id)}">
@@ -241,14 +251,16 @@ function renderGrid(items) {
             >
               ${isCompared ? '✓ در مقایسه' : '+ مقایسه'}
             </button>
-            <div class="card-art">${renderPackagingSvg(item)}</div>
+            <div class="visual-stage">
+              <div class="card-art">${renderPackagingSvg(item)}</div>
+              ${renderVisualNpk(item)}
+            </div>
           </div>
 
           <div class="card-body">
             <div class="badge-row">
               <span class="cat-badge cat-badge--${escapeHtml(item.category)}">${escapeHtml(item.categoryLabel)}</span>
               <span class="form-badge">${escapeHtml(item.formLabel)}</span>
-              <span class="npk-badge ltr-inline">NPK ${escapeHtml(npkText)}</span>
             </div>
 
             <div>
@@ -393,7 +405,10 @@ function openProductModal(productId) {
   els.modalBody.innerHTML = `
     <div class="detail-layout">
       <div class="detail-art-box" style="background:${product.palette.accent};">
-        ${renderPackagingSvg(product)}
+        <div class="visual-stage">
+          ${renderPackagingSvg(product)}
+          ${renderVisualNpk(product)}
+        </div>
         <span class="cat-badge cat-badge--${escapeHtml(product.category)}">${escapeHtml(product.categoryLabel)}</span>
         <span class="form-badge">${product.veganCertified ? 'مناسب گیاه‌خواری (وگان)' : 'شامل ترکیبات ارگانیک/معدنی'}</span>
       </div>

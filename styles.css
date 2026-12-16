@@ -453,9 +453,50 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px 18px 12px;
+  padding: 40px 18px 14px;
   border-bottom: 1px solid var(--border-soft);
-  min-height: 170px;
+  min-height: 176px;
+}
+
+.visual-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.visual-npk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(23, 42, 31, 0.12);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  box-shadow: 0 2px 8px rgba(23, 42, 31, 0.06);
+}
+
+.visual-npk-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.visual-npk-value {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink-strong);
+  line-height: 1.2;
+}
+
+.visual-npk-parts {
+  display: flex;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-body);
 }
 
 .rank-badge {
@@ -831,13 +872,13 @@ select {
 
 .detail-layout {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 250px 1fr;
   gap: 24px;
 }
 
 .detail-art-box {
   border-radius: var(--radius-md);
-  padding: 22px;
+  padding: 20px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -847,8 +888,8 @@ select {
 }
 
 .detail-art-box svg {
-  width: 140px;
-  height: 160px;
+  width: 108px;
+  height: 122px;
 }
 
 .detail-section-title {

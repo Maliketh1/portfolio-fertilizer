@@ -1,17 +1,13 @@
-import { escapeHtml } from './formatters.js';
-
 function leafMotif(color) {
   return `
-    <path d="M70 96V73" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M70 83C70 76 75 71 82 71C82 78 77 83 70 83Z" fill="${color}" opacity="0.9"/>
-    <path d="M70 87C70 81 65 77 59 77C59 83 64 87 70 87Z" fill="${color}" opacity="0.75"/>
+    <path d="M70 94V67" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M70 79C70 71 76 65 84 65C84 73 78 79 70 79Z" fill="${color}" opacity="0.92"/>
+    <path d="M70 85C70 78 64 73 57 73C57 80 63 85 70 85Z" fill="${color}" opacity="0.78"/>
   `;
 }
 
 export function renderPackagingSvg(product) {
   const { primary, secondary, accent, ink } = product.palette;
-  const npkText = `${product.npk.n}-${product.npk.p}-${product.npk.k}`;
-  const label = escapeHtml(npkText);
 
   let vessel = '';
   switch (product.packagingType) {
@@ -59,9 +55,6 @@ export function renderPackagingSvg(product) {
       <ellipse cx="70" cy="126" rx="38" ry="6" fill="rgba(23,42,31,0.10)"/>
       ${vessel}
       ${leafMotif(primary)}
-      <text x="70" y="68" text-anchor="middle" direction="ltr" font-family="Vazirmatn, Tahoma, sans-serif" font-size="10" font-weight="700" fill="${ink}">
-        NPK ${label}
-      </text>
     </svg>
   `;
 }
