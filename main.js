@@ -1,4 +1,4 @@
-import { PRODUCTS } from '../data/products.js';
+import { PRODUCTS } from './products.js';
 import {
   escapeHtml,
   formatDimensions,
@@ -9,8 +9,8 @@ import {
   getPricePerKg,
   getVolumeCm3,
   sortProducts
-} from '../utils/formatters.js';
-import { renderPackagingSvg } from '../utils/artwork.js';
+} from './formatters.js';
+import { renderPackagingSvg } from './artwork.js';
 
 const KEY_LABELS = {
   weight: 'Weight',
